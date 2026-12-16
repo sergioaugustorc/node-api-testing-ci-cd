@@ -1,109 +1,164 @@
-# Curso de Testes Automatizados em APIs Node - Alura
 
-## Domínio
+# Node.js API — Automated Testing & CI/CD
 
-Livraria com sistema de cadastro e manejo de livros, autores, editoras, e compra de livros.
+A hands-on software engineering project focused on automated testing, API reliability, and continuous integration and delivery (CI/CD) using a Node.js REST API.
 
-## Modelagem
+> **Project Status:** In progress. The base API was provided by Alura, and automated testing strategies and CI/CD practices are being implemented progressively.
 
-```mermaid
-erDiagram
-    AUTORES ||--o{ LIVROS : "escreve"
-    EDITORAS ||--o{ LIVROS : "publica"
-    LIVROS ||--o{ VENDAS : ""
+## Overview
 
-    AUTORES {
-        int id PK
-        string nome
-        string nacionalidade
-        datetime created_at
-        datetime updated_at
-    }
+This project uses a bookstore REST API as a foundation for exploring software testing strategies, code quality, test automation, and continuous delivery practices.
 
-    EDITORAS {
-        int id PK
-        string nome
-        string cidade
-        string email
-        datetime created_at
-        datetime updated_at
-    }
+The main objective is to apply practical software engineering techniques to improve application reliability, maintainability, and confidence in software releases.
 
-    LIVROS {
-        int id PK
-        string titulo
-        int paginas
-        int autor_id FK
-        int editora_id FK
-        datetime created_at
-        datetime updated_at
-    }
+## Tech Stack
 
-    VENDAS {
-      int id PK
-      int valor
-      enum tipo_pagamento
-      datetime created_at
-      datetime updated_at
-    }
+- Node.js 24
+- JavaScript (ES Modules)
+- Express.js 5
+- PostgreSQL 18
+- Knex.js
+- Node.js Test Runner (`node:test`)
+- Supertest
+- Docker & Docker Compose
+- ESLint
+- Git & GitHub
+
+## Current Features
+
+- RESTful API for managing authors, publishers, and books.
+- Modular architecture with routes, controllers, and models.
+- PostgreSQL database integration.
+- Environment-based configuration.
+- Containerized database environment.
+- Automated testing infrastructure configured.
+
+## Testing & CI/CD Roadmap
+
+- [ ] **Unit Testing** — Testing individual components in isolation.
+- [ ] **Integration Testing** — Validating interactions between application components and the database.
+- [ ] **End-to-End Testing (E2E)** — Validating complete application workflows.
+- [ ] **Mocks and Stubs** — Simulating external dependencies and controlling test scenarios.
+- [ ] **Test Coverage** — Measuring and improving automated test coverage.
+- [ ] **Continuous Integration (CI)** — Automating test execution and code quality checks.
+- [ ] **Continuous Delivery (CD)** — Implementing automated delivery pipelines.
+- [ ] **Feature Flags** — Managing feature availability and supporting incremental releases.
+
+## Project Structure
+
+```text
+├── collection/
+├── docker/
+│   └── init/
+├── src/
+│   ├── commands/
+│   ├── config/
+│   ├── controllers/
+│   ├── db/
+│   ├── models/
+│   ├── routes/
+│   ├── app.js
+│   └── server.js
+├── .env.example
+├── .gitignore
+├── .node-version
+├── docker-compose.yml
+├── eslint.config.js
+├── knexfile.js
+├── package.json
+└── README.md
 ```
 
-## Design da API (Inicial)
+## API Endpoints
 
-### Autores
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/` | API welcome endpoint |
+| GET | `/autores` | List authors |
+| GET | `/autores/:id` | Get author by ID |
+| POST | `/autores` | Create author |
+| GET | `/editoras` | List publishers |
+| GET | `/editoras/:id` | Get publisher by ID |
+| POST | `/editoras` | Create publisher |
+| GET | `/livros` | List books |
+| GET | `/livros/:id` | Get book by ID |
+| POST | `/livros` | Create book |
 
-- POST /autores → cadastrar novo autor.
-- GET /autores → listar todos os autores.
-- GET /autores/:id → buscar autor por id.
+## Getting Started
 
-### Editoras
+### Prerequisites
 
-- POST /editoras → cadastrar nova editora.
-- GET /editoras → listar todas as editoras.
-- GET /editoras/:id → buscar editora por id.
+- Node.js v24.14.0
+- npm
+- Docker
+- Docker Compose
 
-### Livros
+### Installation
 
-- POST /livros → cadastrar novo livro (vinculado a autor e editora via FKs).
-- GET /livros → listar todos os livros.
-- GET /livros/:id → buscar livro por id.
+Clone the repository:
 
-## Design da API (Completo)
-
-### Autores
-
-- GET /autores → listar todos os autores.
-- GET /autores/:id → buscar autor por id.
-- GET /autores/:id/livros → listar livros de um autor específico.
-- POST /autores → cadastrar novo autor.
-- PUT /autores/:id → atualizar autor existente.
-- DELETE /autores/:id → excluir autor.
-
-### Editoras
-
-- GET /editoras → listar todas as editoras.
-- GET /editoras/:id → buscar editora por id.
-- GET /editoras/:id/livros → listar livros de uma editora específica.
-- POST /editoras → cadastrar nova editora (com validação de corpo vazio).
-- PUT /editoras/:id → atualizar editora existente.
-- DELETE /editoras/:id → excluir editora.
-
-### Livros
-
-- GET /livros → listar todos os livros.
-- GET /livros/:id → buscar livro por id.
-- POST /livros → cadastrar novo livro (vinculado a autor e editora via FKs).
-- PUT /livros/:id → atualizar livro existente.
-- DELETE /livros/:id → excluir livro.
-
-### Vendas
-
-- POST /vendas → registra uma nova venda. Quando uma venda é feita, um email é enviado à editora.
-
-```json
-{
-  "idLivro": 1,
-  "valor": 100,
-  "modoPagamento": "CARTAO_CREDITO"
-}
+```bash
+git clone https://github.com/sergiocampos93/node-api-testing-ci-cd.git
+cd node-api-testing-ci-cd
 ```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Create a `.env` file based on `.env.example` and review the environment variables.
+
+Start the database:
+
+```bash
+docker compose up -d db
+```
+
+Start the application:
+
+```bash
+npm start
+```
+
+The API will be available at:
+
+```text
+http://localhost:3000
+```
+
+### Running Tests
+
+```bash
+npm test
+```
+
+The automated test suite will be expanded as the project progresses.
+
+## Learning Objectives
+
+- Implement reliable and maintainable automated tests.
+- Apply software testing best practices.
+- Improve code quality and application reliability.
+- Isolate dependencies through mocking techniques.
+- Automate testing and software delivery workflows.
+- Reduce regression risks during application development.
+
+## Acknowledgments
+
+This study project is based on the Alura course:
+
+- **Course:** [Node.js: Implementing API Tests](https://cursos.alura.com.br/classpage/node-implementando-testes-api)
+- **Original Author:** [Thiago R. V. Martins](https://github.com/thiagomini)
+- **Original Repository:** [alura-cursos/curso-testes](https://github.com/alura-cursos/curso-testes)
+
+The original API and commit history are preserved for attribution.
+
+## Author
+
+**Sérgio Campos**
+
+This repository documents my learning journey and incremental contributions to automated testing, software quality, and CI/CD.
+
+- [GitHub](https://github.com/sergiocampos93)
