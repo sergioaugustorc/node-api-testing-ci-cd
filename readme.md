@@ -113,7 +113,7 @@ Create a `.env` file based on `.env.example` and review the environment variable
 Start the database:
 
 ```bash
-docker compose up -d db
+docker compose up
 ```
 
 Start the application:
@@ -131,7 +131,7 @@ http://localhost:3000
 ### Running Tests
 
 ```bash
-npm test
+npm run test:e2e
 ```
 
 The automated test suite will be expanded as the project progresses.
