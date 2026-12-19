@@ -9,16 +9,21 @@ describe('Cadastrar Autor', () => {
         await conexao.destroy();
     });
     test('Retorna os dados do autor cadastrado quando os dados são válidos (201)', async () => {
-        await request(app).post('/autores').send({
-            nome: 'Autor Teste',
+        const response = await request(app).post('/autores').send({
+            nome: 'Autor Teste Novo',
             nacionalidade: 'Brasileira'
         }).expect(201)
         .expect((response) => {
             const responseData = response.body.content;
             assert.strictEqual(typeof responseData.id, 'number');
-            assert.strictEqual(responseData.nome, 'Autor Teste');
+            assert.strictEqual(responseData.nome, 'Autor Teste Novo');
             assert.strictEqual(responseData.nacionalidade, 'Brasileira');
-        })
+        }).
+        then((response) => response.body.content);
+
+        const autorInDatabase = await conexao('autores').where({ id: response.id }).first();
+        assert.strictEqual(autorInDatabase.nome, 'Autor Teste Novo');
+        assert.strictEqual(autorInDatabase.nacionalidade, 'Brasileira');
     });
      test('Retorna um erro ao tentar cadastrar um autor com dados inválidos (400).', async () => {
         await request(app).post('/autores').send({
