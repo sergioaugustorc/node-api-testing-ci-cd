@@ -83,6 +83,7 @@ The main objective is to apply practical software engineering techniques to impr
 | GET | `/livros` | List books |
 | GET | `/livros/:id` | Get book by ID |
 | POST | `/livros` | Create book |
+| POST | `/vendas` | Register a sale |
 
 ## Getting Started
 
