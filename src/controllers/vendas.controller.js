@@ -1,4 +1,5 @@
 import Venda from '#models/venda.js';
+import { calcularValorVenda } from '#domain/calcular-valor-venda.js';
 
 export class VendasController {
   constructor(databaseConnection) {
@@ -13,8 +14,8 @@ export class VendasController {
         type: 'INVALID_DATA',
       });
     }
-
-    const venda = new Venda({ livro_id, forma_pagamento, valor });
+    const valorFinal = calcularValorVenda(valor, forma_pagamento);
+    const venda = new Venda({ livro_id, forma_pagamento, valor: valorFinal });
     try {
       const resposta = await venda.salvar();
       return res

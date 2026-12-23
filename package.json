@@ -12,6 +12,7 @@
     "#db/*.js": "./src/db/*.js",
     "#models/*.js": "./src/models/*.js",
     "#routes/*.js": "./src/routes/*.js",
+    "#domain/*.js": "./src/domain/*.js",
     "#src/*.js": "./src/*.js"
   },
   "scripts": {
